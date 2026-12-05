@@ -16,117 +16,14 @@ let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 let bookmarks = JSON.parse(localStorage.getItem('bookmarks')) || [];
 
-function saveTasks() {
-  localStorage.setItem("tasks", JSON.stringify(tasks));
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
-
-function renderTasks() {
-  tasksContainer.innerHTML = "";
-
-  if (tasks.length === 0) {
-    tasksContainer.innerHTML = `<div class="empty-state"><p>No tasks yet. Add one above!</p></div>`;
-    updateTaskCount();
-    return;
-  }
-
-  tasks.forEach(task => {
-    const taskElementHTML = `
-            <div class="item ${task.completed
-              ? "completed"
-              : ""}" data-id="${task.id}">
-                <input type="checkbox" class="task-checkbox" ${task.completed
-                  ? "checked"
-                  : ""}>
-                <div class="task-content">${task.text}</div>
-                <div class="actions">
-                    <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
-                    <button class="action-btn delete-btn"><i class="fas fa-trash"></i></button>
-                </div>
-            </div>
-        `;
-    tasksContainer.innerHTML += taskElementHTML;
-  });
-
-  updateTaskCount();
-}
-
-
-function updateTaskCount() {
-  const numberOfTasks = tasks.length;
-
-  if (numberOfTasks === 1) {
-    taskCount.textContent = "1 item";
-  } else {
-    taskCount.textContent = `${numberOfTasks} items`;
-  }
-}
-
-
-function deleteTask(id) {
-  if (confirm("Are you sure you want to delete this task?")) {
-    tasks = tasks.filter(task => task.id !== id);
-    saveTasks();
-    renderTasks();
-  }
-}
-
-function editTask(id) {
-  const taskToEdit = tasks.find(task => task.id === id);
-
-  const newText = prompt("Edit your task:", taskToEdit.text);
-
-  if (newText !== null && newText.trim() !== "") {
-    taskToEdit.text = newText.trim();
-    saveTasks();
-    renderTasks();
-  }
-}
-
-// --- EVENT LISTENERS ---
-
-taskForm.addEventListener("submit", function(e) {
-  e.preventDefault();
-  const taskText = taskInput.value.trim();
-
-  if (taskText !== "") {
-    const newTask = {
-      id: Date.now(),
-      text: taskText,
-      completed: false
-    };
-    tasks.push(newTask);
-
-    taskInput.value = "";
-
-    saveTasks();
-    renderTasks();
-  } else {
-    alert("Please enter a task before submitting.");
-  }
-});
-
-tasksContainer.addEventListener("click", function(e) {
-  const clickedItem = e.target.closest(".item");
-  if (!clickedItem) return;
-
-  const taskId = Number(clickedItem.dataset.id);
-
-  if (e.target.classList.contains("task-checkbox")) {
-    const task = tasks.find(t => t.id === taskId);
-    task.completed = !task.completed;
-    saveTasks();
-    renderTasks();
-  }
-
-  if (e.target.closest(".delete-btn")) {
-    deleteTask(taskId);
-  }
-
-  if (e.target.closest(".edit-btn")) {
-    editTask(taskId);
-  }
-});
-
 
 function saveTasks() {
     localStorage.setItem('tasks', JSON.stringify(tasks));
@@ -141,7 +38,7 @@ function renderTasks() {
             const taskElementHTML = `
                 <div class="item ${task.completed ? 'completed' : ''}" data-id="${task.id}">
                     <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''}>
-                    <div class="task-content">${task.text}</div>
+                    <div class="task-content">${escapeHtml(task.text)}</div>
                     <div class="actions">
                         <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
                         <button class="action-btn delete-btn"><i class="fas fa-trash"></i></button>
@@ -195,8 +92,8 @@ function renderBookmarks() {
                 <div class="item" data-id="${bookmark.id}">
                     <i class="fas fa-bookmark bookmark-icon" style="color: var(--accent);"></i>
                     <div class="bookmark-content">
-                        <a href="${bookmark.url}" target="_blank" class="bookmark-title">${bookmark.title}</a>
-                        <div class="bookmark-url">${bookmark.url}</div>
+                        <a href="${escapeHtml(bookmark.url)}" target="_blank" rel="noopener" class="bookmark-title">${escapeHtml(bookmark.title)}</a>
+                        <div class="bookmark-url">${escapeHtml(bookmark.url)}</div>
                     </div>
                     <div class="actions">
                         <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
