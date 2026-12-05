@@ -1,4 +1,4 @@
-    :root {
+:root {
         --primary: #4361ee;
         --secondary: #3f37c9;
         --accent: #4895ef;
@@ -368,4 +368,19 @@
     .drag-over {
         background: rgba(72, 149, 239, 0.1);
         border: 2px dashed var(--accent);
+    }
+
+    /* Fix: long URLs / long task text stretched the grid wider than the screen on phones */
+    .app-container > .section-card {
+        min-width: 0;
+    }
+
+    .task-content,
+    .bookmark-content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .bookmark-content {
+        flex: 1;
     }
