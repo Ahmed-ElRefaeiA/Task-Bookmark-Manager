@@ -2,7 +2,7 @@
 
 A clean, responsive productivity app for managing your **tasks** and **bookmarks** in one place. Everything is saved in your browser, so your data is still there when you come back. It is built with pure HTML, CSS and JavaScript, with no frameworks and no backend.
 
-![Task & Bookmark Manager screenshot](./screenshot.png)
+**[🚀 Live Demo](https://ahmed-elrefaeia.github.io/Task-Bookmark-Manager/)**
 
 ---
 
